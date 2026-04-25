@@ -1,0 +1,24 @@
+# Core (Week 7-10)
+langchain
+langchain-openai
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+sentence-transformers
+chromadb
+fastapi
+uvicorn[standard]
+python-dotenv
+openai
+pydantic-settings
+
+# Evaluation (Week 11 nuevas)
+ragas
+datasets
+tenacity
+rich
+
+# Testing
+pytest
+httpx

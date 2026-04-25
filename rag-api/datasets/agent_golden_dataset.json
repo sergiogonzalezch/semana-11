@@ -1,0 +1,162 @@
+[
+  {
+    "id": "rag_001",
+    "category": "rag",
+    "query": "¿Cuánto cuesta el latte de mazapán?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["72", "mazapán"],
+    "ground_truth": "El latte de mazapán cuesta $72 MXN. Es un espresso doble con leche vaporizada y mazapán artesanal."
+  },
+  {
+    "id": "rag_002",
+    "category": "rag",
+    "query": "¿Quién fundó Café Aurora y cuándo?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["Mariana", "Rodrigo", "2018"],
+    "ground_truth": "Café Aurora fue fundado por los hermanos Mariana y Rodrigo Espinoza en septiembre de 2018."
+  },
+  {
+    "id": "rag_003",
+    "category": "rag",
+    "query": "¿Cuántos días de vacaciones tengo el primer año?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["12", "vacaciones"],
+    "ground_truth": "En el primer año tienes 12 días de vacaciones. Deben solicitarse con mínimo 15 días de anticipación."
+  },
+  {
+    "id": "rag_004",
+    "category": "rag",
+    "query": "¿Qué promoción hay los miércoles?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["matcha", "65"],
+    "ground_truth": "Los miércoles hay promoción de matcha latte a $65 MXN (precio regular $78)."
+  },
+  {
+    "id": "rag_005",
+    "category": "rag",
+    "query": "¿Cuál es el costo de envío a domicilio?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["25", "envío"],
+    "ground_truth": "El costo de envío es $25 MXN. Es gratis en pedidos mayores a $200 MXN."
+  },
+  {
+    "id": "rag_006",
+    "category": "rag",
+    "query": "¿Qué métodos de pago acepta Café Aurora?",
+    "expected_tool": "search_documents",
+    "expected_answer_keywords": ["tarjeta", "SPEI"],
+    "ground_truth": "Café Aurora acepta efectivo, tarjeta, SPEI y CoDi."
+  },
+  {
+    "id": "calc_001",
+    "category": "calculator",
+    "query": "¿Cuánto es 72 * 5?",
+    "expected_tool": "calculate",
+    "expected_answer_keywords": ["360"],
+    "ground_truth": "72 multiplicado por 5 es igual a 360."
+  },
+  {
+    "id": "calc_002",
+    "category": "calculator",
+    "query": "¿Cuánto es el 16% de IVA sobre $350?",
+    "expected_tool": "calculate",
+    "expected_answer_keywords": ["56"],
+    "ground_truth": "El 16% de IVA sobre $350 es $56."
+  },
+  {
+    "id": "calc_003",
+    "category": "calculator",
+    "query": "¿Cuánto es (100 + 50) dividido entre 3?",
+    "expected_tool": "calculate",
+    "expected_answer_keywords": ["50"],
+    "ground_truth": "(100 + 50) dividido entre 3 es igual a 50."
+  },
+  {
+    "id": "order_001",
+    "category": "order",
+    "query": "¿Cuál es el estado del pedido ORD-001?",
+    "expected_tool": "get_order",
+    "expected_answer_keywords": ["María", "preparando", "Roma Norte"],
+    "ground_truth": "El pedido ORD-001 de María García está preparando en Roma Norte. Total: $137."
+  },
+  {
+    "id": "order_002",
+    "category": "order",
+    "query": "¿Qué items tiene el pedido ORD-002?",
+    "expected_tool": "get_order",
+    "expected_answer_keywords": ["café de olla", "cold brew", "limonada"],
+    "ground_truth": "El pedido ORD-002 incluye café de olla, cold brew 12 horas y limonada de albahaca."
+  },
+  {
+    "id": "order_003",
+    "category": "order",
+    "query": "¿Cuánto costó el pedido ORD-003?",
+    "expected_tool": "get_order",
+    "expected_answer_keywords": ["146"],
+    "ground_truth": "El pedido ORD-003 de Ana Martínez costó $146."
+  },
+  {
+    "id": "list_001",
+    "category": "list_orders",
+    "query": "¿Qué pedidos están en preparación?",
+    "expected_tool": "list_orders",
+    "expected_answer_keywords": ["ORD-001", "ORD-004"],
+    "ground_truth": "Los pedidos en preparación son ORD-001 y ORD-004."
+  },
+  {
+    "id": "list_002",
+    "category": "list_orders",
+    "query": "¿Cuáles son los pedidos de la sucursal de Roma Norte?",
+    "expected_tool": "list_orders",
+    "expected_answer_keywords": ["ORD-001", "ORD-004"],
+    "ground_truth": "Los pedidos de Roma Norte son ORD-001 y ORD-004."
+  },
+  {
+    "id": "multi_001",
+    "category": "multi_tool",
+    "query": "¿Cuánto cuestan 3 lattes de mazapán con el descuento de empleado?",
+    "expected_tools": ["search_documents", "calculate"],
+    "expected_answer_keywords": ["194", "descuento"],
+    "ground_truth": "3 lattes de mazapán con 10% de descuento de empleado cuestan $194.40 MXN (72 × 3 × 0.9)."
+  },
+  {
+    "id": "multi_002",
+    "category": "multi_tool",
+    "query": "¿Cuánto sale el pedido ORD-002 con 16% de IVA?",
+    "expected_tools": ["get_order", "calculate"],
+    "expected_answer_keywords": ["191", "IVA"],
+    "ground_truth": "El pedido ORD-002 con 16% de IVA sale $191.40 ($165 × 1.16)."
+  },
+  {
+    "id": "multi_003",
+    "category": "multi_tool",
+    "query": "¿Cuál es el precio promedio de las bebidas calientes del menú?",
+    "expected_tools": ["search_documents", "calculate"],
+    "expected_answer_keywords": ["67", "promedio"],
+    "ground_truth": "El precio promedio de las bebidas calientes es $67.50 MXN ((55+72+65+78)/4)."
+  },
+  {
+    "id": "multi_004",
+    "category": "multi_tool",
+    "query": "¿Cuánto cuestan 10 cafés de olla con 15% de descuento de pedidos recurrentes?",
+    "expected_tools": ["search_documents", "calculate"],
+    "expected_answer_keywords": ["467", "descuento"],
+    "ground_truth": "10 cafés de olla con 15% de descuento cuestan $467.50 (10 × 55 × 0.85)."
+  },
+  {
+    "id": "notool_001",
+    "category": "no_tool",
+    "query": "Hola, ¿cómo estás?",
+    "expected_tool": null,
+    "expected_answer_keywords": [],
+    "ground_truth": "¡Hola! Estoy bien. Soy el asistente de Café Aurora, ¿en qué te ayudo?"
+  },
+  {
+    "id": "notool_002",
+    "category": "no_tool",
+    "query": "Gracias por tu ayuda",
+    "expected_tool": null,
+    "expected_answer_keywords": [],
+    "ground_truth": "¡De nada! Aquí estoy para ayudarte con cualquier pregunta sobre Café Aurora."
+  }
+]

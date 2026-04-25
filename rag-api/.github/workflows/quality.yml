@@ -1,0 +1,38 @@
+name: Agent Quality Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  fast-tests:
+    # Endpoint tests en cada commit — rápidos, sin OpenAI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Endpoint tests
+        env:
+          OPENAI_API_KEY: dummy # FakeAgentService no llama a OpenAI
+        run: pytest tests/ -v -k "endpoint or health"
+
+  quality-tests:
+    # Regression + RAGAS solo en PRs a main — lentos, usan OpenAI
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python setup_data.py
+      - name: Regression + RAGAS tests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: pytest tests/ -v -k "not endpoint and not health"
